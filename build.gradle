@@ -1,0 +1,64 @@
+plugins {
+    id 'org.springframework.boot' version '2.6.13'
+    id 'io.spring.dependency-management' version '1.0.15.RELEASE'
+    id 'java'
+
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+sourceCompatibility = '1.8'
+
+repositories {
+    gradlePluginPortal()
+    mavenCentral()
+    maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+    maven { url "https://maven.aliyun.com/repository/public" }
+}
+
+/*configurations {
+    mybatisGenerator
+}
+
+mybatisGenerator {
+    verbose = true
+    configFile = 'src/main/resources/generatorConfig.xml'
+}*/
+
+dependencies {
+    implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:2.2.2'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-batch'
+    compileOnly 'org.projectlombok:lombok:1.18.36'
+    annotationProcessor 'org.projectlombok:lombok:1.18.36'
+    implementation 'mysql:mysql-connector-java:8.0.33'
+    implementation 'org.hibernate:hibernate-validator:8.0.2.Final'
+    //implementation 'ch.qos.logback:logback-classic:1.5.16'
+    //implementation 'org.apache.logging.log4j:log4j-slf4j-impl:2.23.1'
+    //implementation 'org.apache.logging.log4j:log4j-core:2.23.1'
+    //implementation 'org.apache.logging.log4j:log4j-api:2.23.1'
+    //implementation 'org.springframework.boot:spring-boot-starter-logging'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+/* // 启用增量编译（Java 插件默认支持，这里显式声明）
+java {
+    incremental = true
+}
+
+// 配置编译任务，限制扫描范围
+compileJava {
+    // 仅监听源码目录的变更
+    source = 'src/main/java'
+    // 减少不必要的依赖检查
+    inputs.files sourceSets.main.java
+    outputs.dir "${buildDir}/classes/java/main"
+} */

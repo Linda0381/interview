@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration
+        PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+        "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+<generatorConfiguration>
+    <!-- 可选：指定数据库驱动 JAR 路径（若依赖已通过 Gradle/Maven 引入，可省略） -->
+    <!-- <classPathEntry location="C:/Users/xxx/.m2/repository/com/mysql/mysql-connector-java/5.1.49/mysql-connector-java-5.1.49.jar" /> -->
+    <context id="MySQL" targetRuntime="MyBatis3">
+        <!-- 1. 配置注释生成策略 -->
+        <commentGenerator>
+            <!-- 是否去除自动生成的注释 -->
+            <property name="suppressAllComments" value="false"/>
+            <!-- 是否生成注释时包含日期 -->
+            <property name="suppressDate" value="true"/>
+            <!-- 生成数据库表的注释到实体类 -->
+            <property name="addRemarkComments" value="true"/>
+        </commentGenerator>
+
+        <!-- 2. 数据库连接配置 --> <!-- MySQL 5.x 驱动类名 --> <!-- 数据库地址 --> <!-- 用户名 --> <!-- 密码 -->
+        <jdbcConnection driverClass="com.mysql.jdbc.Driver"
+            connectionURL="jdbc:mysql://localhost:3306/apply?serverTimezone=UTC&amp;characterEncoding=utf8"
+            userId="root"
+            password="Linda@1051">
+            <!-- MySQL 8.x 需添加 serverTimezone 参数，驱动类为 com.mysql.cj.jdbc.Driver -->
+            <!-- <jdbcConnection driverClass="com.mysql.cj.jdbc.Driver"
+                        connectionURL="jdbc:mysql://localhost:3306/your_db?serverTimezone=Asia/Shanghai&amp;useSSL=false"
+                        userId="root"
+                        password="your_password"> -->
+        </jdbcConnection>
+        <!-- 3. Java 类型转换器（可选） -->
+        <javaTypeResolver>
+            <!-- 是否强制将 DECIMAL 类型转换为 BigDecimal（默认 false，小数值会转成 Integer 或 Long） -->
+            <property name="forceBigDecimals" value="false"/>
+            <!-- 是否使用 JDBC 类型映射（默认 true） -->
+            <property name="useJSR310Types" value="true"/>  <!-- 支持 Java 8 日期类型（LocalDateTime） -->
+        </javaTypeResolver>
+
+        <!-- 4. 实体类（Model）生成配置 -->
+        <javaModelGenerator targetPackage="com.example.interview.model.entity" targetProject="src/main/java">  <!-- 生成路径（包名） -->
+            <!-- 项目目录 -->
+            <!-- 是否允许子包（生成包名=targetPackage+表名子包） -->
+            <property name="enableSubPackages" value="true"/>
+            <!-- 是否去除字段名前后的空格 -->
+            <property name="trimStrings" value="true"/>
+            <!-- 实体类是否添加构造方法 -->
+            <property name="constructorBased" value="false"/>
+            <!-- 生成的实体类是否为不可变对象（with 方法） -->
+            <property name="immutable" value="false"/>
+        </javaModelGenerator>
+
+        <!-- 5. Mapper XML 文件生成配置 --> <!-- XML 存放路径（包名） -->
+        <sqlMapGenerator targetPackage="mapper" targetProject="src/main/resources">  <!-- 资源目录 -->
+            <property name="enableSubPackages" value="true"/>  <!-- 允许子包 -->
+        </sqlMapGenerator>
+
+        <!-- 6. Mapper 接口生成配置 --> <!-- 生成接口类型：XMLMAPPER=接口+XML 分离 --> <!-- 接口存放路径 -->
+        <javaClientGenerator type="XMLMAPPER" targetPackage="com.example.interview.mapper" targetProject="src/main/java">
+            <property name="enableSubPackages" value="true"/>  <!-- 允许子包 -->
+        </javaClientGenerator>
+
+        <!-- 7. 配置要生成的表（核心） -->
+        <!-- tableName：数据库表名；domainObjectName：生成的实体类名 -->
+        <table tableName="position" domainObjectName="Position" enableCountByExample="false" enableUpdateByExample="false"
+            enableDeleteByExample="false" enableSelectByExample="false" selectByExampleQueryId="false">
+            <!-- 指定主键生成策略（MySQL 自增主键） -->
+            <generatedKey column="id" sqlStatement="MySQL" identity="true"/>
+            <!-- 字段映射：若数据库字段与实体类字段名不同，可手动映射 -->
+            <!-- <columnOverride column="user_name" property="userName"/> -->
+        </table>
+
+        <!--<table tableName="orders" domainObjectName="Order" enableCountByExample="false" enableUpdateByExample="false"
+            enableDeleteByExample="false" enableSelectByExample="false" selectByExampleQueryId="false">
+            <generatedKey column="order_id" sqlStatement="MySQL" identity="true"/>
+        </table>-->
+    <!-- 可添加更多表... -->
+    </context>
+</generatorConfiguration>

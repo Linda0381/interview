@@ -13,4 +13,5 @@ public interface IMessage {
         }
         return sum;
     }
+
 }
